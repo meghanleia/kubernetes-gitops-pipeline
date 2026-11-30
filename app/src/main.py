@@ -16,14 +16,14 @@ APP_VERSION = "1.0.1"
 REQUEST_COUNT = Counter(
     "http_requests_total",
     "Total number of HTTP requests received for endpoint",
-    ["method", "endpoint"]
+    ["method", "route"]
 )
 
 # Track for Prometheus metrics
 HTTP_REQUEST_DURATION = Histogram(
     "http_request_duration_seconds",
     "HTTP request latency in seconds",
-    ["method", "endpoint"],
+    ["method", "route"],
     buckets=(0.01, 0.05, 0.1, 0.25, 0.5, 1.0, 2.5, 5.0)
 )
 
@@ -44,7 +44,7 @@ async def monitor_requests(request: Request, call_next):
         duration = time.perf_counter() - start_time
         route = request.scope.get("route")
         endpoint = getattr(route, "path", None) or UNMATCHED_ENDPOINT
-        labels = {"method": request.method, "endpoint": endpoint}
+        labels = {"method": request.method, "route": endpoint}
 
         REQUEST_COUNT.labels(**labels).inc()
         HTTP_REQUEST_DURATION.labels(**labels).observe(duration)
