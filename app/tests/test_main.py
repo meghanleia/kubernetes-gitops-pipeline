@@ -15,7 +15,7 @@ DURATION_SUM = "http_request_duration_seconds_sum"
 
 def metric_value(name, endpoint):
     """Read a sample without creating a new label set; absent means zero."""
-    labels = {"method": "GET", "endpoint": endpoint}
+    labels = {"method": "GET", "route": endpoint}
     return REGISTRY.get_sample_value(name, labels) or 0
 
 
@@ -31,7 +31,7 @@ def request_metrics_snapshot():
 
 def recorded_endpoints():
     return {
-        dict(label_pairs)["endpoint"]
+        dict(label_pairs)["route"]
         for _, label_pairs in request_metrics_snapshot()
     }
 
@@ -102,7 +102,7 @@ def test_get_metrics():
             for family in text_string_to_metric_families(response.text)
             for sample in family.samples
         }
-        root_labels = tuple(sorted({"method": "GET", "endpoint": "/"}.items()))
+        root_labels = tuple(sorted({"method": "GET", "route": "/"}.items()))
         for name in (COUNT, OBSERVATIONS, DURATION_SUM):
             key = (name, root_labels)
             assert samples[key] == before[key]
