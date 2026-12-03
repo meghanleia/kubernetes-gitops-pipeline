@@ -17,7 +17,7 @@ The project currently includes:
 - A local Kubernetes cluster running in Minikube
 - Argo CD using an app-of-apps pattern to manage application and monitoring deployments
 - Prometheus and Grafana deployed using the `kube-prometheus-stack` Helm chart
-- A ServiceMonitor for collecting application metrics and a version-controlled Grafana dashboard for visualizing request rates, latency, and availability- 
+- A ServiceMonitor for collecting application metrics and a version-controlled Grafana dashboard for visualizing request rates, latency, and availability
 
 ## Architecture
 
@@ -103,7 +103,7 @@ The root application watches the `argocd/` directory and creates two Argo CD app
 - `fastapi-app` — deploys the FastAPI application to the `default` namespace.
 - `kube-prometheus-stack` — deploys the monitoring stack to the `monitoring` namespace, including the application ServiceMonitor and Grafana dashboard configuration.
 
-Open a second terminal window and create a route for the fastapi-app:
+Open a second terminal window and create a route for the FastAPI app:
 
 ```bash
 minikube tunnel
@@ -145,7 +145,7 @@ Minikube will print a local URL similar to:
 http://127.0.0.1:57123
 ```
 
-> **Note:** Depending on your operating system and Minikube driver, `minikube service fastapi-app --url` may keep this terminal process running while it maintains a network tunnel. This is expected on macOS with the Docker driver. If the command remains active, leave the terminal open and use a second terminal for the commands below.
+> **Note:** Depending on your operating system and Minikube driver, `minikube service fastapi-app --url` may keep this terminal process running while it maintains a network tunnel. This is expected on macOS with the Docker driver. If the command remains active, leave the terminal open and use another terminal for the commands below.
 
 Set the returned URL as an environment variable:
 
@@ -230,7 +230,7 @@ Navigate to http://localhost:9090 to query application metrics or verify that th
 
 The Grafana dashboard definition is stored in Git and provisioned through a Kubernetes ConfigMap. The dashboard and its PromQL queries are recreated automatically when the cluster is rebuilt. Historical metrics are not retained when the Minikube cluster is deleted.
 
-When finished with the dashboard, press Ctrl-C in the terminals running the port-forward commands.
+When finished with the dashboard, press `Ctrl-C` in the terminals running the port-forward commands.
 
 When finished with the FastAPI app, return to the terminal running the Minikube service tunnel and press `Ctrl-C` to close it.
 
