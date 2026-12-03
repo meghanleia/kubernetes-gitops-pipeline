@@ -108,6 +108,7 @@ Open a second terminal window and create a route for the fastapi-app:
 ```bash
 minikube tunnel
 ```
+
 Leave the terminal window open and return to the previous terminal.
 
 Check the status of the Argo CD applications:
@@ -241,7 +242,7 @@ Changes to the Helm charts, monitoring configuration, and dashboard definition a
 
 The repository includes two GitHub Actions workflows:
 
-- **PR Stage Validate** — iuns pytest and flake8, validates the Docker build, and renders the FastAPI Helm chart.
+- **PR Stage Validate** — runs pytest and flake8, validates the Docker build, and renders the FastAPI Helm chart.
 - **PR Merge Build and Push** — builds AMD64 and ARM64 container images following application changes to main and publishes SHA-tagged images to GitHub Container Registry.
 
 To deploy a new application build, update the image tag in helm-charts/fastapi-app/values.yaml and commit the change. Argo CD detects the updated configuration and reconciles the deployment.
