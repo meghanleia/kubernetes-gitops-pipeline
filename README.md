@@ -216,6 +216,8 @@ The dashboard includes:
 
 Generate traffic by visiting the FastAPI endpoints described in Step 5. Allow time for Prometheus to collect metrics, then refresh the dashboard.
 
+![Screenshot of Grafana Dashboard](grafana-dashboard-screenshot.png)
+
 #### Access Prometheus (optional)
 
 In a separate terminal, forward the Prometheus Service:
