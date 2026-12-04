@@ -37,7 +37,7 @@ jobs:
         run: docker build --check -f ./app/Dockerfile .
       
       - name: Set up Helm
-        uses: azure/setup-helm@v5.0.1
+        uses: azure/setup-helm@v5.1.0
         with:
           version: 'latest'
       
