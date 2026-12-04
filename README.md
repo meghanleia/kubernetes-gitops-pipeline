@@ -111,7 +111,7 @@ minikube tunnel
 
 Leave the terminal window open and return to the previous terminal.
 
-Check the status of the Argo CD applications:
+Check the status of the Argo CD applications (this may take a minute):
 
 ```bash
 kubectl get applications -n argocd
@@ -203,7 +203,7 @@ kubectl get secret -n monitoring kube-prometheus-stack-grafana \
 echo
 ```
 
-Log in with the username `admin` and the retrieved password.
+Log in with the username `admin` and the retrieved password. Click "Skip" if prompted to change your password.
 
 This configuration is intended for local development and testing only. Change the initial password before using Grafana in a shared environment.
 
