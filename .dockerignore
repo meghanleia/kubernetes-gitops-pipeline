@@ -1,11 +1,11 @@
-.venv/
-venv
-env
-ENV
-**/__pycache__/
+# Ignore everything by default
+*
+
+# Allow only what the Dockerfile needs
+!app/pyproject.toml
+!app/uv.lock
+!app/src
+
+# Still exclude Python cache files inside app/src
+**/__pycache__
 **/*.pyc
-.pytest_cache/
-.git/
-.github/
-.gitignore
-.uv
