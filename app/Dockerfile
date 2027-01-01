@@ -44,4 +44,4 @@ USER appuser
 
 EXPOSE 8000
 
-CMD ["uv", "run", "--", "fastapi", "run", "app/src/main.py", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["uv", "run", "--no-sync", "--", "fastapi", "run", "app/src/main.py", "--host", "0.0.0.0", "--port", "8000"]
